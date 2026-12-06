@@ -99,11 +99,17 @@ namespace WindowsFormsApp1
             chart.Legends.Add(legend);
         }
 
+        // Uses python from PATH, or the executable named in RISKCER_PYTHON.
+        private static string PythonExe()
+        {
+            string custom = Environment.GetEnvironmentVariable("RISKCER_PYTHON");
+            return string.IsNullOrWhiteSpace(custom) ? "python" : custom;
+        }
+
         private string PythonTahminCagir(
     double r, double a, double comp, double conc, double cp)
         {
-            string pythonExe =
-        @"C:\Users\emir_\AppData\Local\Microsoft\WindowsApps\python.exe";
+            string pythonExe = PythonExe();
 
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
             string workingDir = Path.Combine(baseDir, "ml");
@@ -230,7 +236,7 @@ namespace WindowsFormsApp1
             try
             {
                 // ✅ Python'dan doğrudan JSON al
-                string pythonExe = @"C:\Users\emir_\AppData\Local\Microsoft\WindowsApps\python.exe";
+                string pythonExe = PythonExe();
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
                 string workingDir = Path.Combine(baseDir, "ml");
                 string scriptName = "main_app.py";
